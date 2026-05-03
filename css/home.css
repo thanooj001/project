@@ -1,0 +1,181 @@
+/* Hero Banner */
+.hero {
+  height: 80vh;
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--text-main);
+}
+
+.banner-track {
+  display: flex;
+  height: 100%;
+  width: 300vw; /* 3 banners */
+  animation: scrollBanner 15s infinite ease-in-out alternate;
+}
+
+@keyframes scrollBanner {
+  0%, 20% { transform: translateX(0); }
+  40%, 60% { transform: translateX(-100vw); }
+  80%, 100% { transform: translateX(-200vw); }
+}
+
+.banner-slide {
+  width: 100vw;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.banner-slide img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+  z-index: 1;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  max-width: 800px;
+}
+
+.banner-content h1 {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.banner-content p {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  color: #E2E8F0;
+}
+
+/* Promotions & Announcements */
+.promotions {
+  background-color: var(--primary);
+  color: white;
+  padding: 3rem 0;
+  position: relative;
+  margin-top: -50px;
+  z-index: 10;
+  border-radius: 15px;
+  box-shadow: var(--shadow-lg);
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.promo-item {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.promo-icon {
+  font-size: 2.5rem;
+  color: var(--accent);
+}
+
+/* Services Features */
+.services-section {
+  background-color: var(--surface);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.service-card {
+  padding: 2.5rem;
+  border-radius: 15px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+
+.service-icon {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+}
+
+.service-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.service-card p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* Short About */
+.about-short {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.about-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.about-content p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+/* Animation utilities for JS */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .banner-content h1 {
+    font-size: 2.5rem;
+  }
+  .promo-grid, .about-short {
+    grid-template-columns: 1fr;
+  }
+}

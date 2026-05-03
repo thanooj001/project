@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Signup - Hallo Sethu</title>
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body {
+      background-color: var(--primary-light);
+    }
+    
+    .auth-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    
+    .auth-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 450px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .auth-header {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      position: relative;
+    }
+    .auth-header .back-btn {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      color: white;
+      font-size: 1.2rem;
+      opacity: 0.8;
+      transition: var(--transition);
+    }
+    .auth-header .back-btn:hover {
+      opacity: 1;
+      transform: translateX(-3px);
+    }
+    
+    .auth-header h2 {
+      margin-top: 1rem;
+      font-size: 1.8rem;
+    }
+    .auth-header p {
+      opacity: 0.8;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+    }
+    .auth-tab {
+      flex: 1;
+      text-align: center;
+      padding: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      background: var(--bg-color);
+    }
+    .auth-tab.active {
+      color: var(--primary);
+      background: var(--surface);
+      border-bottom: 3px solid var(--primary);
+    }
+    
+    .auth-form-wrapper {
+      padding: 2rem;
+    }
+    
+    .auth-form {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .auth-form.active {
+      display: block;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+    
+    .input-icon-wrapper {
+      position: relative;
+    }
+    .input-icon-wrapper i {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem 0.8rem 2.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+      background-color: var(--bg-color);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .forgot-link {
+      color: var(--primary);
+      font-weight: 500;
+    }
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+    
+    .auth-btn {
+      width: 100%;
+      padding: 0.8rem;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .social-login {
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .social-login p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      background: var(--surface);
+      display: inline-block;
+      padding: 0 10px;
+      transform: translateY(-27px);
+    }
+    .social-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: -15px;
+    }
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .social-btn:hover {
+      background: var(--bg-color);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-container">
+    <div class="auth-box reveal">
+      
+      <div class="auth-header">
+        <a href="index.html" class="back-btn" title="Back to Home"><i class="fa-solid fa-arrow-left"></i></a>
+        <i class="fa-solid fa-hands-holding-circle" style="font-size: 2.5rem; color: var(--accent);"></i>
+        <h2>Welcome to Hallo Sethu</h2>
+        <p>Your unified platform for life services.</p>
+      </div>
+      
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Login</div>
+        <div class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</div>
+      </div>
+      
+      <div class="auth-form-wrapper">
+        
+        <!-- Login Form -->
+        <form id="formLogin" class="auth-form active" onsubmit="event.preventDefault(); alert('Login Functionality Mockup');">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+            </div>
+          </div>
+          
+          <div class="form-options">
+            <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+              <input type="checkbox"> Remember me
+            </label>
+            <a href="#" class="forgot-link">Forgot Password?</a>
+          </div>
+          
+          <button type="submit" class="btn btn-primary auth-btn">Login</button>
+          
+          <div class="social-login">
+            <p>Or continue with</p>
+            <div class="social-btns">
+              <div class="social-btn"><i class="fa-brands fa-google"></i></div>
+              <div class="social-btn"><i class="fa-brands fa-apple"></i></div>
+              <div class="social-btn"><i class="fa-brands fa-facebook-f"></i></div>
+            </div>
+          </div>
+        </form>
+        
+        <!-- Signup Form -->
+        <form id="formSignup" class="auth-form" onsubmit="event.preventDefault(); alert('Registration Functionality Mockup');">
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-regular fa-user"></i>
+              <input type="text" id="signupName" class="form-control" placeholder="John Doe" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" id="signupEmail" class="form-control" placeholder="you@example.com" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="signupPhone">Phone Number</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-phone"></i>
+              <input type="tel" id="signupPhone" class="form-control" placeholder="+91 XXXXX XXXXX" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="signupPassword">Create Password</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="signupPassword" class="form-control" placeholder="••••••••" required>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn btn-primary auth-btn">Create Account</button>
+          
+          <div style="text-align: center; font-size: 0.9rem; color: var(--text-muted);">
+            By signing up, you agree to our <a href="#" class="forgot-link">Terms</a> and <a href="#" class="forgot-link">Privacy Policy</a>.
+          </div>
+        </form>
+        
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      const tabLogin = document.getElementById('tabLogin');
+      const tabSignup = document.getElementById('tabSignup');
+      const formLogin = document.getElementById('formLogin');
+      const formSignup = document.getElementById('formSignup');
+      
+      if(tab === 'login') {
+        tabLogin.classList.add('active');
+        tabSignup.classList.remove('active');
+        formLogin.classList.add('active');
+        formSignup.classList.remove('active');
+      } else {
+        tabSignup.classList.add('active');
+        tabLogin.classList.remove('active');
+        formSignup.classList.add('active');
+        formLogin.classList.remove('active');
+      }
+    }
+    
+    // Add reveal class logic
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.reveal').forEach(el => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      });
+    });
+  </script>
+</body>
+</html>
